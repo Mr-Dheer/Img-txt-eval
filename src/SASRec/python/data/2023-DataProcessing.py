@@ -4,6 +4,7 @@ import json
 from collections import defaultdict
 from datetime import datetime
 import numpy as np
+import pickle
 
 dataset_name = 'All_Beauty'
 src_path = '/home/kavach/Dev/NewPublication/src/SASRec/python/data/raw/All_Beauty.jsonl.gz'
@@ -154,6 +155,16 @@ print(f"Kept interactions: {final_interactions} "
 print(f"Avg seq len: {np.mean(seq_lengths):.2f}")
 print(f"Median seq len: {np.median(seq_lengths):.2f}")
 print(f"Max seq len: {np.max(seq_lengths)}")
+
+
+# Save the itemmap
+with open(f'/home/kavach/Dev/NewPublication/src/SASRec/python/data/{dataset_name}_itemmap.pkl', 'wb') as f:
+    pickle.dump(itemmap, f)
+
+# Also save as human-readable text
+with open(f'/home/kavach/Dev/NewPublication/src/SASRec/python/data/{dataset_name}_itemmap.txt', 'w') as f:
+    for asin, item_id in sorted(itemmap.items(), key=lambda x: x[1]):
+        f.write(f"{item_id}\t{asin}\n")
 
 # ---------- WRITE OUTPUT (SASRec format) ----------
 
