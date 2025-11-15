@@ -616,6 +616,7 @@ python compare_all_experiments.py \
 
 **System Requirements**:
 - use conda environment - recbol38
+- chnage to branch - sasrec-txt-emb
 ---
 
 ### Step-by-Step Reproduction
