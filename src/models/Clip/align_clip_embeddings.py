@@ -116,3 +116,5 @@ for item_id in sample_items:
     print(f"Item {item_id} ({asin}): {'✓' if has_embedding else '✗'} has embedding")
 
 print(f"\nPadding embedding (should be all zeros): {np.sum(np.abs(aligned_embeddings[0])):.6f}")
+
+
